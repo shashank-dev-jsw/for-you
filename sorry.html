@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>I'm Sorry 💛</title>
+  <meta name="description" content="A small, heartfelt apology page." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #0f1221;
+      --card: #151936;
+      --accent: #ffb703;
+      --accent-2:#ffd166;
+      --text: #f8fafc;
+      --muted:#9aa4b2;
+      --ok:#22c55e;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; background: radial-gradient(1200px 800px at 20% -10%, #1a1f49, transparent),
+                               radial-gradient(1000px 600px at 100% 120%, #192241, transparent),
+                               var(--bg);
+      color:var(--text); font-family:Poppins, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      overflow-x:hidden;
+    }
+    header{
+      max-width:1000px; margin: clamp(16px,4vw,48px) auto 0; padding: 0 20px;
+      display:flex; align-items:center; gap:16px; justify-content:space-between;
+    }
+    .brand{
+      display:flex; align-items:center; gap:12px;
+    }
+    .logo{
+      width:42px; height:42px; border-radius:12px; background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: var(--shadow);
+      display:grid; place-items:center; color:#222; font-weight:800;
+    }
+    .brand h1{margin:0; font-size:clamp(18px, 3vw, 24px)}
+    .pill{
+      border:1px dashed #ffffff33; padding:8px 14px; border-radius:999px; color:var(--muted); font-size:14px;
+    }
+
+    .card{
+      max-width:1000px; margin: 24px auto; padding: clamp(18px,4vw,28px); background: linear-gradient(180deg, #171a39, #12152e);
+      border:1px solid #ffffff10; border-radius:28px; box-shadow: var(--shadow);
+      position:relative; overflow:hidden;
+    }
+
+    .hero{
+      display:grid; grid-template-columns: 1.2fr 1fr; gap: clamp(12px, 3vw, 28px);
+    }
+    @media (max-width: 860px){ .hero{ grid-template-columns: 1fr; } }
+
+    .headline{
+      font-size: clamp(28px, 5vw, 48px); line-height:1.1; margin:0 0 10px; font-weight:800;
+    }
+    .sub{
+      margin:0 0 16px; color:var(--muted); font-size:clamp(14px, 2.2vw, 16px);
+    }
+    .actions{display:flex; gap:12px; flex-wrap:wrap; align-items:center}
+    .btn{
+      appearance:none; border:none; cursor:pointer; padding:12px 18px; border-radius:14px; font-weight:700;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2)); color:#222;
+      box-shadow: var(--shadow); transition: transform .15s ease, box-shadow .2s ease;
+    }
+    .btn:hover{ transform: translateY(-2px); box-shadow: 0 12px 30px rgba(255,200,50,.35)}
+    .btn.secondary{ background:#ffffff10; color:var(--text); border:1px solid #ffffff18 }
+
+    .player, .note{
+      background:#0f1226; border:1px solid #ffffff10; border-radius:20px; padding:16px; box-shadow: var(--shadow);
+    }
+
+    /* Typewriter */
+    .type{ font-weight:600; min-height:2.2em }
+    .caret{ display:inline-block; width:10px; height:1.1em; background:var(--accent); margin-left:4px; animation: blink .9s steps(1) infinite }
+    @keyframes blink{50%{opacity:0}}
+
+    /* Floating hearts */
+    .hearts{ position:absolute; inset:0; pointer-events:none; overflow:hidden; }
+    .heart{ position:absolute; bottom:-40px; font-size:22px; opacity:.75; animation: rise linear forwards; }
+    @keyframes rise{ to{ transform: translateY(-120vh) translateX(var(--x)); opacity:0 } }
+
+    /* Gallery promises */
+    .promises{ display:grid; grid-template-columns: repeat(2, 1fr); gap:12px; margin-top:16px }
+    @media (max-width:600px){ .promises{ grid-template-columns: 1fr } }
+    .promise{
+      background:#13183a; border:1px solid #ffffff10; border-radius:16px; padding:14px; display:flex; gap:10px; align-items:flex-start;
+    }
+    .promise .tick{ width:22px; height:22px; border-radius:6px; background: #1f2937; display:grid; place-items:center; flex:0 0 22px }
+
+    /* Footer ribbon */
+    footer{ text-align:center; color:#a0aec0; padding:30px 10px 60px }
+    .ribbon{ display:inline-block; margin-top:12px; padding:10px 16px; border:1px dashed #ffffff2a; border-radius:999px; font-size:14px }
+
+    /* Modal */
+    dialog{ border:none; border-radius:20px; padding:0; background:#0e1126; color:var(--text); width:min(700px, 92vw); }
+    dialog::backdrop{ background: rgba(0,0,0,.6) }
+    .modal-body{ padding:22px 20px 18px }
+    .modal-head{ display:flex; justify-content:space-between; align-items:center; padding:14px 20px; border-bottom:1px solid #ffffff10 }
+    .modal-head h3{ margin:0; font-size:20px }
+    .x{ background:#ffffff10; border:1px solid #ffffff18; border-radius:10px; padding:8px 10px; cursor:pointer }
+
+    /* Tiny helper */
+    code.helper{ background:#0b0e1f; border:1px solid #ffffff14; padding:4px 8px; border-radius:8px }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">💛</div>
+      <h1>I'm Really Very Sorry Sona!!</h1>
+    </div>
+    <div class="pill">This page is just for you.</div>
+  </header>
+
+  <main class="card">
+    <div class="hearts" aria-hidden="true" id="hearts"></div>
+
+    <section class="hero">
+      <div>
+        <h2 class="headline"><span id="herName">You</span>, can we hit <span style="color:var(--accent)">reset</span>?</h2>
+        <p class="sub">I messed up. I'm really, truly sorry. No excuses—just a promise to listen better, speak kinder, and love you the way you deserve.</p>
+        <p class="type" id="type"></p>
+        <div class="actions">
+          <button class="btn" id="openLetter">Read my little letter</button>
+        </div>
+        <div class="promises">
+          <div class="promise"><div class="tick">✔</div><div>
+            <strong>More listening.</strong><br /><small>I'll hear you without jumping to defend.</small>
+          </div></div>
+          <div class="promise"><div class="tick">✔</div><div>
+            <strong>More patience.</strong><br /><small>Even on the tough days.</small>
+          </div></div>
+          <div class="promise"><div class="tick">✔</div><div>
+            <strong>More hugs.</strong><br /><small>Because we both need them.</small>
+          </div></div>
+          <div class="promise"><div class="tick">✔</div><div>
+            <strong>More us.</strong><br /><small>Less ego, more team.</small>
+          </div></div>
+        </div>
+      </div>
+      <div class="player">
+        <p style="color:var(--muted); font-size:14px">🎵🎵🎵 Songs for You.......</p>
+        <audio id="ourSong" src="./assets/audio.mp3" controls loop></audio>
+        <div style="margin-top:12px; font-size:14px; color:var(--muted); line-height:1.5">
+    <p>💭 Every line of this song reminds me of <strong>us</strong> —  
+    our late-night talks, your smile, and the way you make even an ordinary day feel magical.</p>
+    <p>Whenever I listen to it, I feel like <strong>we’re together again</strong>, no matter the distance.</p>
+    <p>And maybe… if you let me,  
+    we can write <strong>new verses</strong> to this story of ours 💛</p>
+  </div>
+   <div style="margin-top:20px; text-align:center; font-size:15px; line-height:1.6; color:#ff4d6d">
+    <p>💌 This song is not just music,<br> it’s <strong>my heart speaking to you</strong>.</p>
+    <p>🌸 No matter how much space comes between us,<br> 
+       remember: <strong>it’s always You & Me</strong>.</p>
+    <p>🕊️ Forgive me once more,<br> 
+       and let’s turn this page <strong>together</strong>. 💕</p>
+  </div>
+      </div>
+    </section>
+  </main>
+
+  <section class="card">
+    <h3 style="margin:0 0 8px">Tiny memories</h3>
+    <p class="sub" style="margin:0 0 16px">A few things I adore about you:</p>
+    <ul style="display:grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap:12px; padding:0; list-style:none; margin:0">
+      <li class="promise"><div class="tick">✨</div><div><strong>Your smile</strong><br><small>It makes even my worst days better.</small></div></li>
+      <li class="promise"><div class="tick">🌙</div><div><strong>Your voice</strong><br><small>The only sound that calms my storms.</small></div></li>
+      <li class="promise"><div class="tick">🌻</div><div><strong>Your heart</strong><br><small>It's my safest home.</small></div></li>
+      <li class="promise"><div class="tick">☕</div><div><strong>Our long talks</strong><br><small>More of those, please.</small></div></li>
+    </ul>
+  </section>
+
+  <footer>
+    Made with a lot of care. Could you please forgive me?, if yes click the little heart.
+    <div class="ribbon" id="forgive">💛 I forgive you</div>
+  </footer>
+
+
+  <dialog id="letter">
+    <div class="modal-head">
+      <h3>My letter to you</h3>
+      <button class="x" id="closeLetter">✕</button>
+    </div>
+    <div class="modal-body">
+      <p>I want to sincerely apologize for what happened. When I couldn’t reach you, I panicked because you are the most important part of my day, my peace, my happiness.
+        In that panic, I made a mistake, I tried to reached out to your friends.Now I realize how wrong that was, and I hate myself for making you feel uncomfortable.
+Betuaaa, please believe me… my intention was never to hurt you, never to control you. I just care for you so much that sometimes my feelings overflow in the wrong way. You mean more to me than words can explain, and the thought of upsetting you breaks me from inside.</p>
+      <p>I'm sorry for hurting you beta. I know sorry doesn't erase pain, but I want to earn back your trust—slowly, consistently. I love you so much, and I'm choosing us: to listen more, to communicate better, to be kinder. Please forgive me Sona 💛</p>
+      <p style="opacity:.75; font-size:14px">— Yours, <span id="myName">Shashank</span></p>
+    </div>
+  </dialog>
+
+  <script>
+    const herName = "betuaaa";
+    const myName = "Shashank";
+
+    document.getElementById('herName').textContent = herName || 'You';
+    document.getElementById('myName').textContent = myName || '';
+
+    // ====== Typewriter ======
+    const lines = [
+      `I'm sorry, ${herName}.`,
+      'You matter more than my pride.',
+      'I will never repeat this mistake—promise.'
+    ];
+    const el = document.getElementById('type');
+    let li = 0, ci = 0;
+    function type(){
+      if(li >= lines.length){ el.insertAdjacentHTML('beforeend', '<span class="caret"></span>'); return; }
+      const full = lines[li];
+      el.textContent = full.slice(0, ci++);
+      if(ci <= full.length){ return setTimeout(type, 40); }
+      setTimeout(()=>{ li++; ci=0; el.textContent += '\n'; type(); }, 600);
+    }
+    type();
+
+    // ====== Floating hearts ======
+    const hearts = document.getElementById('hearts');
+    setInterval(()=>{
+      const h = document.createElement('div');
+      h.className = 'heart';
+      h.style.left = Math.random()*100+'%';
+      h.style.setProperty('--x', (Math.random()*60-30)+'px');
+      h.style.animationDuration = (5 + Math.random()*5) + 's';
+      h.textContent = ['💛','💖','💝','💘'][Math.floor(Math.random()*4)];
+      hearts.appendChild(h);
+      setTimeout(()=> h.remove(), 9000);
+    }, 200);
+
+    // ====== Letter modal ======
+    const letter = document.getElementById('letter');
+    document.getElementById('openLetter').addEventListener('click', ()=> letter.showModal());
+    document.getElementById('closeLetter').addEventListener('click', ()=> letter.close());
+
+    // ====== Forgive button ======
+    const forgive = document.getElementById('forgive');
+    forgive.addEventListener('click', ()=>{
+      forgive.textContent = '💛 Thank you';
+      const burst = 24;
+      for(let i=0;i<burst;i++){
+        const h = document.createElement('div');
+        h.className='heart'; h.style.left = (50 + (Math.random()*20-10))+'%'; h.style.setProperty('--x', (Math.random()*200-100)+'px');
+        h.style.animationDuration = (4 + Math.random()*3)+'s'; h.textContent = '✨';
+        hearts.appendChild(h); setTimeout(()=>h.remove(), 7000);
+      }
+    });
+
+  </script>
+</body>
+</html>
